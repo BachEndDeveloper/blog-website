@@ -44,7 +44,7 @@ export function ExperienceSection({ experiences, skills }: ExperienceSectionProp
                           <CardTitle>{exp.title}</CardTitle>
                           <CardDescription className="text-base">{exp.company}</CardDescription>
                         </div>
-                        <Badge variant="outline">{exp.period}</Badge>
+                        <Badge variant="secondary" className="text-sm font-medium">{exp.period}</Badge>
                       </div>
                     </CardHeader>
                     <CardContent>
