@@ -83,13 +83,17 @@ export function ExperienceSection({ experiences, skills }: ExperienceSectionProp
                       <CardTitle className="text-base">{skillGroup.category}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="flex flex-wrap gap-2">
-                        {skillGroup.items?.map((skill) => (
-                          <Badge key={skill} variant="secondary">
-                            {skill}
-                          </Badge>
-                        )) || null}
-                      </div>
+                      {skillGroup.items && skillGroup.items.length > 0 ? (
+                        <div className="flex flex-wrap gap-2">
+                          {skillGroup.items.map((skill) => (
+                            <Badge key={skill} variant="secondary">
+                              {skill}
+                            </Badge>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">No skills listed</p>
+                      )}
                     </CardContent>
                   </Card>
                 </motion.div>

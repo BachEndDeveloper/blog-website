@@ -26,6 +26,13 @@ function App() {
         setExperiences(defaultExperiences)
       }
     }
+
+    if (skills && skills.length > 0) {
+      const needsUpdate = skills.some(skill => !skill.items || skill.items.length === 0)
+      if (needsUpdate) {
+        setSkills(defaultSkills)
+      }
+    }
   }, [])
 
   const handleNavigate = (section: string) => {
