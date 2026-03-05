@@ -80,11 +80,11 @@ export function ExperienceSection({ experiences, skills }: ExperienceSectionProp
                     </CardHeader>
                     <CardContent>
                       <div className="flex flex-wrap gap-2">
-                        {skillGroup.items.map((skill) => (
+                        {skillGroup.items?.map((skill) => (
                           <Badge key={skill} variant="secondary">
                             {skill}
                           </Badge>
-                        ))}
+                        )) || null}
                       </div>
                     </CardContent>
                   </Card>
