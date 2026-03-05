@@ -9,14 +9,15 @@ import { BlogSection } from '@/components/BlogSection'
 import { BlogReader } from '@/components/BlogReader'
 import { ContactSection } from '@/components/ContactSection'
 import type { BlogPost, Project, Experience, Skill } from '@/lib/types'
+import { defaultProjects, defaultExperiences, defaultSkills, defaultBlogPosts } from '@/lib/seed-data'
 
 function App() {
   const [currentSection, setCurrentSection] = useState('home')
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null)
-  const [projects] = useKV<Project[]>('projects', [])
-  const [experiences] = useKV<Experience[]>('experiences', [])
-  const [skills] = useKV<Skill[]>('skills', [])
-  const [blogPosts] = useKV<BlogPost[]>('blog-posts', [])
+  const [projects, setProjects] = useKV<Project[]>('projects', defaultProjects)
+  const [experiences, setExperiences] = useKV<Experience[]>('experiences', defaultExperiences)
+  const [skills, setSkills] = useKV<Skill[]>('skills', defaultSkills)
+  const [blogPosts, setBlogPosts] = useKV<BlogPost[]>('blog-posts', defaultBlogPosts)
 
   const handleNavigate = (section: string) => {
     setCurrentSection(section)
