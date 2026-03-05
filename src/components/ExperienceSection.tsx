@@ -40,11 +40,15 @@ export function ExperienceSection({ experiences, skills }: ExperienceSectionProp
                   <Card>
                     <CardHeader>
                       <div className="flex justify-between items-start flex-wrap gap-2">
-                        <div>
+                        <div className="flex-1">
                           <CardTitle>{exp.title}</CardTitle>
                           <CardDescription className="text-base">{exp.company}</CardDescription>
                         </div>
-                        <Badge variant="secondary" className="text-sm font-medium">{exp.period}</Badge>
+                        {exp.period && (
+                          <Badge variant="secondary" className="text-sm font-medium shrink-0">
+                            {exp.period}
+                          </Badge>
+                        )}
                       </div>
                     </CardHeader>
                     <CardContent>

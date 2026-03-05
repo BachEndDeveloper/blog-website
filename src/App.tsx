@@ -19,6 +19,15 @@ function App() {
   const [skills, setSkills] = useKV<Skill[]>('skills', defaultSkills)
   const [blogPosts, setBlogPosts] = useKV<BlogPost[]>('blog-posts', defaultBlogPosts)
 
+  useEffect(() => {
+    if (experiences && experiences.length > 0) {
+      const needsUpdate = experiences.some(exp => !exp.period)
+      if (needsUpdate) {
+        setExperiences(defaultExperiences)
+      }
+    }
+  }, [])
+
   const handleNavigate = (section: string) => {
     setCurrentSection(section)
     const element = document.getElementById(section)
